@@ -12,7 +12,7 @@ NEXT_PUBLIC_META_PIXEL_ID is numeric. NEXT_PUBLIC_GA_ID starts with G-. Leave bo
 
 ## Hosting
 
-Import the folder as a Next.js project on Vercel, set environment variables, use npm run build and preview before attaching the domain. Use a Next.js runtime on Netlify for the same server route. Do not publish the repository root as static files.
+Import the folder as a Next.js project on Vercel, set environment variables, use npm run build and preview before attaching the domain. Netlify builds the static export and serves the same POST route via netlify/functions/inquiry.ts. Do not publish the repository root as static files.
 
 For static hosting run npm run static and publish out/. The isolated export omits the POST route. Set NEXT_PUBLIC_CONTACT_ENDPOINT to a deployed compatible endpoint allowing your origin and JSON POST, returning JSON with ok true only on delivery. Without it, the form cannot send. Never embed server credentials. Redeploy after public setting changes.
 
@@ -24,7 +24,7 @@ Run npm run check:mobile after installing Playwright Chromium with npx playwrigh
 
 ## Netlify release checks
 
-Use the Next.js runtime with netlify.toml for pricing and callback delivery. The build must run at the repository root. Set RESEND_FROM and RESEND_API_KEY for Functions. Set public values for Builds. Confirm a real pricing inquiry and a callback arrive with different subjects and verify booked events once per Calendly event. Use a preview deploy and submit test data before production. The marketing site does not itself run client ad campaigns, send client SMS alerts or compile weekly reports.
+Use netlify.toml for pricing and callback delivery. The build must run at the repository root. Set RESEND_FROM and RESEND_API_KEY for Functions. Set public values for Builds. Confirm a real pricing inquiry and a callback arrive with different subjects and verify booked events once per Calendly event. Use a preview deploy and submit test data before production. The marketing site does not itself run client ad campaigns, send client SMS alerts or compile weekly reports.
 
 The 4:5 Higgsfield ads in public/ad0.webp, ad1.webp and ad2.webp are examples. Never present them as real client results. Match each hook to the corresponding service URL. Compare creative variants within the same service and audience. Measure qualified requests per dollar and actual jobs booked with shop feedback. Exclude demo submissions.
 
